@@ -192,7 +192,6 @@ export function initPortfolio() {
   renderNotebooks("all");
   initNotebookFilters();
   initProjectModal();
-  initCopyPills();
   initNotebookSearch();
   initScrollChrome();
   initReveal();
@@ -270,7 +269,13 @@ function initPageNavigation() {
     document.title = getPortfolioPageTitle(section.id);
 
     navLinks.forEach((link) => {
-      link.classList.toggle("is-active", link.getAttribute("href") === `#${section.id}`);
+      const isActive = link.getAttribute("href") === `/${section.id}`;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
     });
 
     if (
@@ -417,20 +422,6 @@ function initProjectModal() {
     if (event.key === "Escape" && backdrop.classList.contains("is-open")) {
       closeModal();
     }
-  });
-}
-
-function initCopyPills() {
-  document.querySelectorAll(".copy-pill").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const value = btn.getAttribute("data-copy");
-      try {
-        await navigator.clipboard.writeText(value);
-        showToast(`Copied ${value}`);
-      } catch {
-        showToast(value);
-      }
-    });
   });
 }
 

@@ -21,9 +21,9 @@
   --portfolio-line: oklch(89% 0.06 88 / 0.14);
   --input-border: oklch(89% 0.06 88 / 0.18);
 
-  --radius: 6px;
+  --radius: 10px;
 
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-display: var(--font-body);
   --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -47,7 +47,7 @@ body {
   margin: 0;
   font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.6;
   color: var(--foreground);
   background-color: var(--background);
   overflow-x: hidden;
@@ -61,6 +61,14 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 3px;
 }
 
 svg {
@@ -175,10 +183,11 @@ svg {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 3vw, 1.875rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.12;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
   color: var(--foreground);
+  text-wrap: balance;
 }
 
 .muted-intro {
@@ -192,10 +201,10 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--portfolio-accent);
   transition: opacity 0.16s ease;
 }
@@ -216,11 +225,10 @@ svg {
   height: 40px;
   padding: 0 18px;
   border-radius: var(--radius);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   cursor: pointer;
   border: 1px solid transparent;
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
@@ -284,7 +292,8 @@ svg {
 .brand-wordmark {
   font-family: var(--font-display);
   font-size: 1.125rem;
-  font-weight: 400;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   line-height: 1;
   color: var(--foreground);
   white-space: nowrap;
@@ -303,10 +312,10 @@ svg {
 }
 
 .portfolio-nav-link {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--muted-foreground);
   transition: color 0.16s ease;
 }
@@ -372,10 +381,10 @@ svg {
 .mobile-nav-item {
   padding-block: 12px;
   border-bottom: 1px solid var(--portfolio-line);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--foreground);
 }
 
@@ -427,18 +436,19 @@ svg {
   margin: 0 0 20px;
   font-family: var(--font-display);
   font-size: clamp(2rem, 5vw, 3.75rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
   color: var(--foreground);
-  white-space: nowrap;
+  white-space: normal;
+  text-wrap: balance;
 }
 
 .hero-warm-tagline {
   margin: 0 0 18px;
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 2.5vw, 1.5rem);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.25;
   color: var(--portfolio-warm);
 }
@@ -516,7 +526,7 @@ svg {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(2.5rem, 5vw, 4rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.035em;
   color: var(--foreground);
@@ -562,7 +572,7 @@ svg {
   margin: 0 0 24px;
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 3vw, 2.375rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.02em;
   color: var(--foreground);
@@ -625,7 +635,7 @@ svg {
   margin: 0 0 6px;
   font-family: var(--font-display);
   font-size: 1.5rem;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.2;
   color: var(--foreground);
 }
@@ -662,7 +672,7 @@ svg {
   margin: 8px 0 4px;
   font-family: var(--font-display);
   font-size: 1.875rem;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.15;
   color: var(--foreground);
 }
@@ -719,9 +729,11 @@ svg {
   border-top: 1px solid var(--portfolio-line);
   font-family: var(--font-mono);
   font-size: 0.72rem;
+  line-height: 1.8;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted-foreground);
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================
@@ -790,8 +802,10 @@ svg {
   margin: 0 0 10px;
   font-family: var(--font-display);
   font-size: 1.65rem;
-  font-weight: 400;
-  line-height: 1.18;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
   color: var(--foreground);
 }
 
@@ -869,8 +883,9 @@ svg {
   margin: 8px 0 0;
   font-family: var(--font-display);
   font-size: 1.875rem;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
 .filter-bar {
@@ -953,9 +968,20 @@ svg {
 .toolkit-items {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
+  gap: 8px;
   font-size: 0.875rem;
   color: var(--muted-foreground);
+}
+
+.toolkit-items span {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 999px;
+  background-color: color-mix(in oklab, var(--portfolio-panel) 70%, transparent);
+  font-size: 0.8125rem;
+  line-height: 1.4;
 }
 
 .credentials-row {
@@ -988,7 +1014,7 @@ svg {
   margin: 0 0 6px;
   font-family: var(--font-display);
   font-size: 1.75rem;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -1025,37 +1051,42 @@ svg {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(2.75rem, 5vw, 3.75rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 .contact-sub {
   max-width: 560px;
 }
 
-.contact-copy-pills {
-  margin-top: 20px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+.contact-details {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
 }
 
-.copy-pill {
-  padding: 6px 12px;
-  border-radius: var(--radius);
-  border: 1px solid var(--portfolio-line);
-  background-color: var(--portfolio-panel);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+.contact-method {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
   color: var(--foreground);
-  cursor: pointer;
-  transition: border-color 0.16s ease, color 0.16s ease;
+  font-size: 0.875rem;
+  transition: color 0.16s ease;
 }
 
-.copy-pill:hover {
-  border-color: var(--portfolio-accent);
+.contact-method:hover {
   color: var(--portfolio-accent);
+}
+
+.contact-method-label {
+  min-width: 3.5rem;
+  color: var(--portfolio-accent);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
 }
 
 .minimal-footer {
@@ -1100,7 +1131,7 @@ svg {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background-color: rgba(6, 14, 12, 0.88);
+  background-color: color-mix(in oklab, var(--background) 88%, transparent);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -1125,8 +1156,8 @@ svg {
   max-width: 660px;
   max-height: 86vh;
   overflow-y: auto;
-  background-color: #11201c;
-  border: 1px solid var(--portfolio-accent);
+  background-color: var(--portfolio-panel);
+  border: 1px solid var(--portfolio-line);
   border-radius: var(--radius);
   padding: 28px;
   box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
@@ -1146,7 +1177,7 @@ svg {
   margin: 6px 0 0;
   font-family: var(--font-display);
   font-size: 1.75rem;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.15;
 }
 
@@ -1173,8 +1204,8 @@ svg {
   z-index: 240;
   padding: 10px 16px;
   border-radius: var(--radius);
-  background-color: #11201c;
-  border: 1px solid var(--portfolio-accent);
+  background-color: var(--portfolio-panel);
+  border: 1px solid var(--portfolio-line);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--portfolio-accent);
@@ -1200,7 +1231,7 @@ svg {
 .common-footer { background:var(--portfolio-panel); border-top:1px solid var(--portfolio-line); padding:60px 0 0; }
 .footer-container { width:100%; max-width:1152px; margin:0 auto; padding:0 24px 55px; display:grid; grid-template-columns:1.25fr .75fr .9fr 1.2fr; gap:42px; }
 .footer-column { display:flex; flex-direction:column; align-items:flex-start; gap:13px; }
-.footer-column h3 { margin:0; color:var(--foreground); font-family:var(--font-display); font-size:1.25rem; font-weight:400; line-height:1.2; }
+.footer-column h3 { margin:0; color:var(--foreground); font-family:var(--font-display); font-size:1.25rem; font-weight:600; line-height:1.2; }
 .footer-column h4 { margin:0 0 8px; color:var(--portfolio-accent); font-family:var(--font-mono); font-size:.65rem; letter-spacing:.16em; }
 .footer-column p { margin:0; color:var(--muted-foreground); font-size:.84rem; line-height:1.8; }
 .footer-column>a:not(.footer-subscribe) { color:var(--muted-foreground); font-size:.86rem; transition:color .2s ease; }
@@ -1208,8 +1239,8 @@ svg {
 .footer-socials { display:flex; flex-wrap:wrap; gap:9px; margin-top:8px; }
 .footer-socials a { width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--portfolio-line); border-radius:var(--radius); color:var(--muted-foreground); font-family:var(--font-body); font-size:.9rem; font-weight:700; transition:color .2s,border-color .2s,transform .2s; }
 .footer-socials a:hover { color:var(--portfolio-accent); border-color:var(--portfolio-accent); transform:translateY(-3px); }
-.footer-subscribe { display:inline-flex; align-items:center; justify-content:center; padding:11px 14px; border-radius:var(--radius); background:var(--portfolio-accent); color:var(--primary-foreground); font-family:var(--font-mono); font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; }
-.footer-bottom { width:100%; max-width:1152px; margin:0 auto; padding:22px 24px; border-top:1px solid var(--portfolio-line); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; color:var(--muted-foreground); font-family:var(--font-mono); font-size:.68rem; }
+.footer-subscribe { display:inline-flex; align-items:center; justify-content:center; padding:11px 14px; border-radius:var(--radius); background:var(--portfolio-accent); color:var(--primary-foreground); font-family:var(--font-body); font-size:.8125rem; font-weight:600; }
+.footer-bottom { width:100%; max-width:1152px; margin:0 auto; padding:22px 24px; border-top:1px solid var(--portfolio-line); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; color:var(--muted-foreground); font-family:var(--font-body); font-size:.75rem; }
 .footer-bottom div { display:flex; flex-wrap:wrap; gap:22px; }
 .footer-bottom a { transition:color .2s ease; }
 @media(max-width:900px) { .footer-container { grid-template-columns:repeat(2,minmax(0,1fr)); gap:38px 30px; } }
@@ -1354,6 +1385,7 @@ svg {
   transition: border-color 0.2s ease;
 }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--portfolio-accent); }
+.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--portfolio-accent); outline-offset: 2px; }
 .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--portfolio-warm); }
 .field-error { color: var(--portfolio-warm); font-size: 0.75rem; }
 .field-error:empty { display: none; }
@@ -1388,4 +1420,10 @@ svg {
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .hero-title, .hero-warm-tagline, .hero-bio, .hero-cta-row, .status-dot { animation: none; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
