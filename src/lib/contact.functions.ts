@@ -24,21 +24,6 @@ export const submitContact = createServerFn({ method: "POST" })
       message: data.message,
     };
 
-    let error: unknown;
-
-    if (process.env["SUPABASE_SERVICE_ROLE_KEY"]) {
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      ({ error } = await supabaseAdmin.from("contact_submissions").insert(submission));
-    } else {
-      const { supabase } = await import("@/integrations/supabase/client");
-      ({ error } = await supabase.from("contact_submissions").insert(submission));
-    }
-
-    if (error) {
-      console.error("Contact submission could not be saved", error);
-      throw new Error("Your message could not be sent right now. Please try again.");
-    }
-
     const smtpHost = process.env["SMTP_HOST"];
     const smtpPort = Number(process.env["SMTP_PORT"]);
     const smtpUser = process.env["SMTP_USER"];
@@ -54,17 +39,17 @@ export const submitContact = createServerFn({ method: "POST" })
 
     if (missingEmailSettings.length > 0) {
       console.error(
-        `Contact submission was saved, but email is not configured. Missing: ${missingEmailSettings.join(", ")}`,
+        `Contact submission could not be emailed. Missing SMTP settings: ${missingEmailSettings.join(", ")}`,
       );
       throw new Error(
-        "Your message was saved, but email notifications are not configured yet. Please contact us directly by email.",
+        "Our contact form email is not configured yet. Please contact us directly by email.",
       );
     }
 
     if (!Number.isInteger(smtpPort) || smtpPort < 1 || smtpPort > 65535) {
-      console.error("Contact submission was saved, but SMTP_PORT is invalid.");
+      console.error("Contact submission could not be emailed because SMTP_PORT is invalid.");
       throw new Error(
-        "Your message was saved, but email notifications are temporarily unavailable. Please contact us directly by email.",
+        "Our contact form email is temporarily unavailable. Please contact us directly by email.",
       );
     }
 
@@ -85,9 +70,9 @@ export const submitContact = createServerFn({ method: "POST" })
         text: `Name: ${submission.name}\nEmail: ${submission.email}\n\nMessage:\n${submission.message}`,
       });
     } catch (mailError) {
-      console.error("Contact submission was saved, but its email notification failed", mailError);
+      console.error("Contact submission email could not be delivered", mailError);
       throw new Error(
-        "Your message was saved, but its email notification could not be delivered. Please contact us directly by email.",
+        "Your message could not be sent right now. Please try again or contact us directly by email.",
       );
     }
 
