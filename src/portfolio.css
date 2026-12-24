@@ -1040,17 +1040,18 @@ svg {
   border-bottom: 1px solid var(--portfolio-line);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .contact-cta-block {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 440px);
     align-items: center;
+    gap: clamp(40px, 6vw, 72px);
   }
 }
 
 .contact-heading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 5vw, 3.75rem);
+  font-size: clamp(2.25rem, 4.1vw, 3.25rem);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.035em;
