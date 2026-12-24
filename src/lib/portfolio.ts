@@ -511,6 +511,49 @@ function initContactForm() {
   if (form.dataset.submitBound === "true") return;
   form.dataset.submitBound = "true";
 
+  const fields = ["name", "email", "message"].map((name) => ({
+    input: form.querySelector(`[name="${name}"]`),
+    error: document.getElementById(`${name}Error`),
+  }));
+  const validateField = ({ input, error }) => {
+    if (!(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement) || !error) {
+      return false;
+    }
+
+    const value = input.value.trim();
+    let message = "";
+    if (input.name === "name" && !value) {
+      message = "Please add your name.";
+    } else if (input.name === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      message = "Please enter a valid email address.";
+    } else if (input.name === "message" && value.length < 10) {
+      message = "Please write a short message (at least 10 characters).";
+    } else if (value.length > Number(input.maxLength)) {
+      message = `Please keep this field to ${input.maxLength} characters or fewer.`;
+    }
+
+    error.textContent = message;
+    input.setAttribute("aria-invalid", String(Boolean(message)));
+    return !message;
+  };
+  const clearFieldErrors = () => {
+    fields.forEach(({ input, error }) => {
+      if (input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement) {
+        input.removeAttribute("aria-invalid");
+      }
+      if (error) error.textContent = "";
+    });
+  };
+
+  fields.forEach((field) => {
+    const { input } = field;
+    if (!(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement)) return;
+    input.addEventListener("blur", () => validateField(field));
+    input.addEventListener("input", () => {
+      if (input.getAttribute("aria-invalid") === "true") validateField(field);
+    });
+  });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const data = new FormData(form);
@@ -518,13 +561,10 @@ function initContactForm() {
     const email = String(data.get("email") || "").trim();
     const message = String(data.get("message") || "").trim();
     const website = String(data.get("website") || "");
-    let problem = "";
-    if (!name) problem = "Please add your name.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problem = "Please enter a valid email address.";
-    else if (message.length < 10) problem = "Please write a short message (at least 10 characters).";
-    err.textContent = problem;
+    const isValid = fields.map(validateField).every(Boolean);
+    err.textContent = "";
     success.textContent = "";
-    if (problem) return;
+    if (!isValid) return;
 
     const submitButton = form.querySelector('button[type="submit"]');
     if (!(submitButton instanceof HTMLButtonElement)) return;
@@ -537,6 +577,7 @@ function initContactForm() {
       success.textContent = "Thanks — your message has been received.";
       showToast("Message sent successfully");
       form.reset();
+      clearFieldErrors();
     } catch (error) {
       err.textContent =
         error instanceof Error && error.message

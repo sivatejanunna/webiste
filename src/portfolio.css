@@ -1354,6 +1354,9 @@ svg {
   transition: border-color 0.2s ease;
 }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--portfolio-accent); }
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--portfolio-warm); }
+.field-error { color: var(--portfolio-warm); font-size: 0.75rem; }
+.field-error:empty { display: none; }
 .form-error { margin: 0; min-height: 1.2em; font-size: 0.8rem; color: var(--portfolio-warm); }
 .form-success { margin: 0; font-size: 0.85rem; color: var(--portfolio-accent); text-align: center; }
 .form-success:empty { display: none; }

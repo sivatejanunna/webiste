@@ -623,9 +623,9 @@
 
           <form class="contact-form" id="contactForm" novalidate>
             <p class="mono-accent">SEND A MESSAGE</p>
-            <label class="field"><span>Your name</span><input name="name" required autocomplete="name" maxlength="100" /></label>
-            <label class="field"><span>Your email</span><input name="email" type="email" required autocomplete="email" maxlength="254" /></label>
-            <label class="field"><span>What are you working on?</span><textarea name="message" rows="4" required minlength="10" maxlength="5000"></textarea></label>
+            <label class="field"><span>Your name</span><input name="name" required autocomplete="name" maxlength="100" aria-describedby="nameError" /><small class="field-error" id="nameError"></small></label>
+            <label class="field"><span>Your email</span><input name="email" type="email" required autocomplete="email" maxlength="254" aria-describedby="emailError" /><small class="field-error" id="emailError"></small></label>
+            <label class="field"><span>What are you working on?</span><textarea name="message" rows="4" required minlength="10" maxlength="5000" aria-describedby="messageError"></textarea><small class="field-error" id="messageError"></small></label>
             <label class="honeypot-field" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off" /></label>
             <p class="form-error" id="contactError" role="alert"></p>
             <p class="form-success" id="contactSuccess" role="status" aria-live="polite"></p>
